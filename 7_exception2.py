@@ -13,16 +13,24 @@
     
 """
 
-def discounted(price, discount, max_discount=20)
+def discounted(price, discount, max_discount=20):
     """
     Замените pass на ваш код
     """
-    pass
+    try:
+      price, discount, max_discount = float(price), float(discount), int(max_discount)
+      if max_discount >= 100:
+        raise ValueError('Слишком большая максимальная скидка')
+      return price - (price * discount / 100)
+    except ValueError:
+        print('Переданы некорректные аргументы')
+    except TypeError:
+        print('Не сработало приведение типов данных!')
     
 if __name__ == "__main__":
     print(discounted(100, 2))
     print(discounted(100, "3"))
     print(discounted("100", "4.5"))
     print(discounted("five", 5))
-    print(discounted("сто", "десять"))
-    print(discounted(100.0, 5, "10"))
+    print(discounted("сто", "десять","five"))
+    print(discounted(100.0, 100, "10"))

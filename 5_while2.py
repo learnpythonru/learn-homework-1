@@ -21,7 +21,20 @@ def ask_user(answers_dict):
     """
     Замените pass на ваш код
     """
-    pass
+    dicts = {
+        "как дела": "Хорошо!", "что делаешь": "Программирую", "сколько тебе лет":"У меня нет возраста", "любишь питон":"Да"
+        }
     
+    while True:
+        answer = input("Задай свой вопрос:").lower()
+        if answer[-1] == '?':
+            answer = answer.rstrip('?')
+
+        if answer in ("Пока", "пока"):
+            print("Пока!")
+            break
+        else:
+            print(f"Пользователь: {answer}\nПрограмма:{dicts.get(answer, 'У меня нет ответа на данный вопрос')}")
+            
 if __name__ == "__main__":
     ask_user(questions_and_answers)

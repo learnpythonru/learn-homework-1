@@ -14,8 +14,12 @@ def hello_user():
     """
     Замените pass на ваш код
     """
-    pass
-
+    answer = ''
+    
+    while True:
+       answer = input('How are you?').lower()
+       if answer == "good":
+           break
     
 if __name__ == "__main__":
     hello_user()
