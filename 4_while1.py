@@ -11,11 +11,17 @@
 
 
 def hello_user():
-    """
-    Замените pass на ваш код
-    """
-    pass
+#    """
+#   Замените pass на ваш код
+#   """
+    while True:
+        how_are_you = input('Как дела? ')
+        if how_are_you == ('хорошо'):
+            break
+        else:
+            print('Как дела? ')
+hello_user()
 
-    
-if __name__ == "__main__":
-    hello_user()
+input()
+#if __name__ == "__main__":
+#    hello_user()
