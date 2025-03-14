@@ -12,16 +12,24 @@
 
     Пользователь: Что делаешь?
     Программа: Программирую
-    
+
 """
 
-questions_and_answers = {}
+questions_and_answers = {"Как дела": "Хорошо!", "Что делаешь?": "Программирую"}
 
-def ask_user(answers_dict):
+def ask_user(answers_dict: dict[str, str]) -> None:
     """
     Замените pass на ваш код
     """
-    pass
-    
+    while True:
+
+        question = str(input())
+
+        if question == 'exist':
+            break
+
+        if question in answers_dict:
+            print(answers_dict.get(question))
+
 if __name__ == "__main__":
     ask_user(questions_and_answers)
